@@ -161,6 +161,21 @@ h4 {
   animation: reveal-up 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
+@keyframes reveal-clip {
+  from {
+    opacity: 0;
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+.reveal[data-visible="true"][data-variant="clip"] {
+  animation: reveal-clip 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
 .theme-icon {
   width: 1.05rem;
   height: 1.05rem;

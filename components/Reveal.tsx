@@ -13,10 +13,13 @@ export function Reveal({
   children,
   className = "",
   delay = 0,
+  variant = "up",
 }: {
   children: ReactNode;
   className?: string;
   delay?: number;
+  /** "clip" revela com uma cortina lateral, a mesma ideia da troca de tema. */
+  variant?: "up" | "clip";
 }) {
   const ref = useRef<HTMLDivElement>(null);
 
@@ -56,6 +59,7 @@ export function Reveal({
   return (
     <div
       ref={ref}
+      data-variant={variant}
       className={`reveal ${className}`}
       style={delay ? { animationDelay: `${delay}ms` } : undefined}
     >

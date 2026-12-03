@@ -26,7 +26,7 @@ export function Section({
       className={`scroll-mt-20 px-5 py-20 sm:py-24 ${className}`}
     >
       <div className="mx-auto max-w-5xl">
-        <Reveal>
+        <Reveal variant="clip">
           <p className="font-mono text-xs uppercase tracking-[0.2em] text-accent">
             {kicker}
           </p>

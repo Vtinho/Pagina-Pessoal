@@ -1,6 +1,7 @@
 import type { SiteContent } from "@/content/types";
 import { SOCIAL } from "@/content/types";
 import { ExternalLink } from "./ExternalLink";
+import { Starfield } from "./Starfield";
 import { Typewriter } from "./Typewriter";
 
 export function Hero({ content }: { content: SiteContent }) {
@@ -11,6 +12,10 @@ export function Hero({ content }: { content: SiteContent }) {
       id="hero"
       className="relative flex min-h-[calc(100svh-3.5rem)] items-center px-5 pb-16 pt-12"
     >
+      <div className="pointer-events-none absolute inset-0 -z-20" aria-hidden="true">
+        <Starfield />
+      </div>
+
       <div className="grid-backdrop pointer-events-none absolute inset-0 -z-10" aria-hidden="true" />
 
       <div className="mx-auto w-full max-w-5xl">
