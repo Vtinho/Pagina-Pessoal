@@ -414,6 +414,60 @@ describe("rate limit", () => {
   });
 });
 
+describe("entrega por e-mail", () => {
+  const actual = () =>
+    vi.importActual<typeof import("@/lib/contact-delivery")>("@/lib/contact-delivery");
+
+  function configure() {
+    vi.stubEnv("RESEND_API_KEY", "re_teste");
+    vi.stubEnv("CONTACT_TO_EMAIL", "dono@exemplo.com");
+    vi.stubEnv("CONTACT_FROM_EMAIL", "site@exemplo.com");
+  }
+
+  afterEach(() => {
+    vi.unstubAllEnvs();
+    vi.unstubAllGlobals();
+  });
+
+  it("não entrega quando falta configuração", async () => {
+    vi.stubEnv("RESEND_API_KEY", "");
+    vi.spyOn(console, "error").mockImplementation(() => {});
+
+    const { deliverContactMessage } = await actual();
+    await expect(deliverContactMessage(VALID)).resolves.toEqual({ delivered: false });
+  });
+
+  it("envia com o e-mail do visitante só em reply_to e assunto fixo", async () => {
+    configure();
+    const fetchMock = vi.fn(async (_url: string, _init: RequestInit) => new Response("{}"));
+    vi.stubGlobal("fetch", fetchMock);
+
+    const { deliverContactMessage } = await actual();
+    await expect(deliverContactMessage(VALID)).resolves.toEqual({ delivered: true });
+
+    const [, init] = fetchMock.mock.calls[0] ?? [];
+    const sent = JSON.parse(String(init?.body));
+    expect(sent.from).toBe("site@exemplo.com");
+    expect(sent.to).toBe("dono@exemplo.com");
+    expect(sent.reply_to).toBe(VALID.email);
+    expect(sent.subject).toBe("Nova mensagem pelo portfólio");
+  });
+
+  it("devolve false quando o provedor recusa ou a rede falha", async () => {
+    configure();
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    const { deliverContactMessage } = await actual();
+
+    vi.stubGlobal("fetch", async () => new Response("{}", { status: 500 }));
+    await expect(deliverContactMessage(VALID)).resolves.toEqual({ delivered: false });
+
+    vi.stubGlobal("fetch", async () => {
+      throw new Error("rede");
+    });
+    await expect(deliverContactMessage(VALID)).resolves.toEqual({ delivered: false });
+  });
+});
+
 describe("vazamento de informação", () => {
   it("nunca inclui stack trace nem caminho de arquivo na resposta", async () => {
     const respostas = await Promise.all([

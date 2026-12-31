@@ -23,6 +23,12 @@ export const en: SiteContent = {
     ogImageAlt: "Vitor Manzotti — Data Analyst & Process Automation",
   },
 
+  notFound: {
+    title: "Page not found",
+    body: "The address you opened does not exist on this site.",
+    back: "Back to home",
+  },
+
   ui: {
     skipToContent: "Skip to content",
     langSwitchLabel: "Select language",
@@ -376,7 +382,7 @@ export const en: SiteContent = {
           id: "rate-limit",
           title: "Per-IP rate limiting",
           what: "Caps how many messages one IP can send per time window; beyond that it answers 429.",
-          why: "Stops someone from using the form to flood the inbox or exhaust the email sending quota.",
+          why: "Stops someone from using the form to flood the inbox or exhaust the email sending quota. The counter lives in each server instance's memory, so it is a mitigation, not a guarantee.",
           where: "lib/rate-limit.ts",
         },
         {

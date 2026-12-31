@@ -190,12 +190,6 @@ function ScannerLinks({
                   {scanner.description}
                 </p>
 
-                {!href && (
-                  // TODO: este aviso some sozinho quando NEXT_PUBLIC_SITE_URL apontar para o domínio de produção.
-                  <p className="mt-3 font-mono text-[11px] text-line-strong">
-                    NEXT_PUBLIC_SITE_URL ainda aponta para localhost
-                  </p>
-                )}
               </div>
             </li>
           );

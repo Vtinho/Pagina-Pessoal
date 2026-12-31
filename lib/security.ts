@@ -11,14 +11,6 @@ export function generateNonce(): string {
 function connectSources(): string[] {
   const sources = ["'self'"];
 
-  // TODO: só terá efeito quando você definir DATA_API_BASE_URL no .env.
-  const dataApi = process.env.DATA_API_BASE_URL?.trim();
-  if (dataApi) {
-    try {
-      sources.push(new URL(dataApi).origin);
-    } catch {}
-  }
-
   if (isDev) {
     sources.push("ws:", "wss:");
   }

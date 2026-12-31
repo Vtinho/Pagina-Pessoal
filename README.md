@@ -21,7 +21,7 @@ página **Segurança**; em resumo:
 - `/api/contact` com validação no servidor, checagem de Origin, honeypot,
   rate limit por IP e mensagens de erro genéricas
 - [security.txt](public/.well-known/security.txt) para reporte de vulnerabilidade
-- 113 testes automatizados cobrindo a API, os headers, as rotas e a paridade PT/EN
+- 116 testes automatizados cobrindo a API, os headers, as rotas e a paridade PT/EN
 
 Encontrou uma falha? O canal de contato está no `security.txt`.
 

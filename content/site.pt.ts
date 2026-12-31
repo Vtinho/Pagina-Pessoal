@@ -36,6 +36,12 @@ export const pt: SiteContent = {
     ogImageAlt: "Vitor Manzotti — Data Analyst e Automação de Processos",
   },
 
+  notFound: {
+    title: "Página não encontrada",
+    body: "O endereço que você abriu não existe neste site.",
+    back: "Voltar para o início",
+  },
+
   ui: {
     skipToContent: "Pular para o conteúdo",
     langSwitchLabel: "Selecionar idioma",
@@ -389,7 +395,7 @@ export const pt: SiteContent = {
           id: "rate-limit",
           title: "Rate limiting por IP",
           what: "Limita quantas mensagens o mesmo IP pode enviar por janela de tempo; acima disso, responde 429.",
-          why: "Impede que alguém use o formulário para inundar a caixa de entrada ou esgotar a cota de envio de e-mail.",
+          why: "Impede que alguém use o formulário para inundar a caixa de entrada ou esgotar a cota de envio de e-mail. O contador vive na memória de cada instância do servidor, então é uma mitigação, não uma garantia.",
           where: "lib/rate-limit.ts",
         },
         {

@@ -234,8 +234,15 @@ export interface FooterContent {
   securityTxtLabel: string;
 }
 
+export interface NotFoundContent {
+  title: string;
+  body: string;
+  back: string;
+}
+
 export interface SiteContent {
   meta: MetaContent;
+  notFound: NotFoundContent;
   ui: UiContent;
   nav: Record<NavSectionId, string>;
   hero: HeroContent;

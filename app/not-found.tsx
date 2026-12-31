@@ -8,19 +8,7 @@ export default async function NotFound() {
   const raw = requestHeaders.get("x-locale") ?? DEFAULT_LOCALE;
   const locale = isLocale(raw) ? raw : DEFAULT_LOCALE;
   const content = getContent(locale);
-
-  const copy =
-    locale === "pt"
-      ? {
-          title: "Página não encontrada",
-          body: "O endereço que você abriu não existe neste site.",
-          back: "Voltar para o início",
-        }
-      : {
-          title: "Page not found",
-          body: "The address you opened does not exist on this site.",
-          back: "Back to home",
-        };
+  const copy = content.notFound;
 
   return (
     <main className="flex min-h-svh flex-col items-center justify-center px-5 text-center">
