@@ -13,11 +13,7 @@ next-env.d.ts
 /coverage
 
 # SEGREDOS — nunca comitar. Os nomes das variáveis estão no GUIA.local.md.
-.env
-.env.local
-.env.development.local
-.env.test.local
-.env.production.local
+.env*
 
 # vercel
 .vercel
@@ -44,6 +40,3 @@ GUIA.local.md
 # Gerados automaticamente pela ferramenta de desenvolvimento.
 AGENTS.md
 CLAUDE.md
-
-# Modelo de variaveis de ambiente, caso alguma ferramenta gere um.
-.env.example

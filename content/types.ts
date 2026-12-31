@@ -211,6 +211,7 @@ export interface ContactContent {
     submit: string;
     submitting: string;
     requiredHint: string;
+    privacyNotice: string;
     honeypotLabel: string;
     fieldErrors: {
       name: string;

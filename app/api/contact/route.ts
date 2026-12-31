@@ -42,6 +42,31 @@ function fail(
   });
 }
 
+// Content-Length pode faltar (corpo chunked) ou mentir, então o teto vale sobre
+// os bytes realmente lidos: ao estourar, a leitura é cancelada e devolve null.
+async function readLimited(request: Request): Promise<string | null> {
+  if (!request.body) return "";
+
+  const reader = request.body.getReader();
+  const decoder = new TextDecoder();
+  let received = 0;
+  let text = "";
+
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+
+    received += value.byteLength;
+    if (received > MAX_BODY_BYTES) {
+      await reader.cancel();
+      return null;
+    }
+    text += decoder.decode(value, { stream: true });
+  }
+
+  return text + decoder.decode();
+}
+
 // A ordem das checagens é proposital, do mais barato ao mais caro:
 // Content-Type -> Origin -> rate limit -> tamanho -> JSON.parse -> Zod.
 // O rate limit vem ANTES do parse para quem inunda a rota não custar CPU.
@@ -74,14 +99,14 @@ export async function POST(request: Request): Promise<NextResponse> {
     return fail(413, "PAYLOAD_TOO_LARGE");
   }
 
-  let raw: string;
+  let raw: string | null;
   try {
-    raw = await request.text();
+    raw = await readLimited(request);
   } catch {
     return fail(400, "BAD_REQUEST");
   }
 
-  if (new TextEncoder().encode(raw).length > MAX_BODY_BYTES) {
+  if (raw === null) {
     return fail(413, "PAYLOAD_TOO_LARGE");
   }
 

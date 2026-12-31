@@ -184,6 +184,8 @@ export function ContactForm({ content }: { content: ContactContent }) {
 
           <p className="font-mono text-xs text-muted">{form.requiredHint}</p>
         </div>
+
+        <p className="max-w-prose text-xs leading-relaxed text-muted">{form.privacyNotice}</p>
       </fieldset>
 
       <p

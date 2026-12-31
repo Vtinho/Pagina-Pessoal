@@ -462,6 +462,8 @@ export const en: SiteContent = {
       submit: "Send message",
       submitting: "Sending...",
       requiredHint: "All fields are required.",
+      privacyNotice:
+        "I use your name and email only to reply to this message. It is sent through Resend, an email provider, and this site stores nothing.",
       honeypotLabel: "Do not fill in this field",
       fieldErrors: {
         name: "Please enter your name (2 to 80 characters).",

@@ -8,9 +8,13 @@ export type { ContactField } from "./contact-fields";
 // de e-mail: um nome com quebra de linha permitiria inserir um Bcc quando o
 // Resend for plugado. Em message a quebra de linha é legítima: por isso
 // existem duas regexes diferentes.
-const CONTROL_CHARS_ANY = /[\u0000-\u001F\u007F]/;
+// Os controles bidirecionais (U+202A-202E, U+2066-2069, marcas LRM/RLM/ALM)
+// também ficam de fora: invertem a ordem visual do texto e permitem disfarçar
+// o nome ou o conteúdo no cliente de e-mail de quem recebe.
+const CONTROL_CHARS_ANY = /[\u0000-\u001F\u007F؜‎‏‪-‮⁦-⁩]/;
 
-const CONTROL_CHARS_EXCEPT_NEWLINE = /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/;
+const CONTROL_CHARS_EXCEPT_NEWLINE =
+  /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F؜‎‏‪-‮⁦-⁩]/;
 
 export const contactSchema = z.strictObject({
   name: z

@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { NextRequest } from "next/server";
 import { proxy } from "@/proxy";
@@ -178,6 +179,16 @@ describe("isAllowedOrigin", () => {
 
   it("diferencia a porta", () => {
     expect(isAllowedOrigin("http://localhost:4000", "localhost:3000")).toBe(false);
+  });
+});
+
+describe("segredos", () => {
+  const gitignore = readFileSync(new URL("../.gitignore", import.meta.url), "utf8")
+    .split(/\r?\n/)
+    .map((line) => line.trim());
+
+  it("o .gitignore cobre todo arquivo .env, como a página de Segurança afirma", () => {
+    expect(gitignore).toContain(".env*");
   });
 });
 

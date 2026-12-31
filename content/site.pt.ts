@@ -476,6 +476,8 @@ export const pt: SiteContent = {
       submit: "Enviar mensagem",
       submitting: "Enviando...",
       requiredHint: "Todos os campos são obrigatórios.",
+      privacyNotice:
+        "Uso seu nome e e-mail apenas para responder esta mensagem. O envio é feito pelo Resend, provedor de e-mail, e o site não guarda nada.",
       honeypotLabel: "Não preencha este campo",
       fieldErrors: {
         name: "Escreva seu nome (2 a 80 caracteres).",

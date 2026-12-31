@@ -163,6 +163,39 @@ describe("validação dos campos", () => {
     expect(deliverMock).not.toHaveBeenCalled();
   });
 
+  it("corta a leitura de um corpo chunked sem Content-Length ao passar do teto", async () => {
+    const chunk = new TextEncoder().encode("a".repeat(1024));
+    let pulled = 0;
+
+    const body = new ReadableStream<Uint8Array>({
+      pull(controller) {
+        pulled++;
+        if (pulled > 1000) controller.close();
+        else controller.enqueue(chunk);
+      },
+    });
+
+    const request = new Request("https://portfolio.exemplo.com/api/contact", {
+      method: "POST",
+      headers: {
+        "content-type": "application/json",
+        origin: "https://portfolio.exemplo.com",
+        host: "portfolio.exemplo.com",
+        "x-forwarded-for": "203.0.113.29",
+      },
+      body,
+      duplex: "half",
+    } as RequestInit & { duplex: "half" });
+
+    expect(request.headers.get("content-length")).toBeNull();
+
+    const response = await POST(request);
+
+    expect(response.status).toBe(413);
+    expect(pulled).toBeLessThan(50);
+    expect(deliverMock).not.toHaveBeenCalled();
+  });
+
   it("recusa JSON malformado sem vazar detalhe do erro", async () => {
     const response = await POST(
       makeRequest({ ip: "203.0.113.27", rawBody: "{ isso nao e json" }),
@@ -255,6 +288,34 @@ describe("XSS e injeção de HTML", () => {
 
       expect(response.status, `${nome} deveria ser recusado em name`).toBe(422);
     }
+  });
+
+  it("recusa controles bidirecionais que disfarçam o texto", async () => {
+    const campos = [
+      ["name", `Ana‮ahnas`],
+      ["name", `Ana⁦Souza`],
+      ["message", `${VALID.message}‮`],
+    ] as const;
+
+    for (const [index, [campo, valor]] of campos.entries()) {
+      const response = await POST(
+        makeRequest({
+          ip: `198.51.100.${100 + index}`,
+          body: { ...VALID, [campo]: valor },
+        }),
+      );
+
+      expect(response.status, `${campo} com bidi deveria ser recusado`).toBe(422);
+      expect((await response.json()).fields).toEqual([campo]);
+    }
+  });
+
+  it("continua aceitando acentos e emoji no nome", async () => {
+    const response = await POST(
+      makeRequest({ ip: "198.51.100.110", body: { ...VALID, name: "João Conceição 👍" } }),
+    );
+
+    expect(response.status).toBe(200);
   });
 
   it("aceita quebra de linha DENTRO da mensagem", async () => {
